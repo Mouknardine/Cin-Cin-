@@ -4,7 +4,9 @@
    Pas de bandeau de titre : la page s'ouvre directement sur les
    filtres, dans l'ordre À l'affiche · Avant-première · Première ·
    Prochainement · Cycles. Elle s'ouvre sur « À l'affiche », ce que les visiteurs
-   cherchent en premier.
+   cherchent en premier. L'ordre des films dans chaque rubrique se
+   décide dans films-ordre.js : à l'affiche, les derniers arrivés en
+   haut.
    ============================================================ */
 (function () {
   "use strict";
@@ -90,7 +92,10 @@
   }
 
   function render() {
-    var visible = allFilms.filter(function (f) { return estDans(f, activeFilter); });
+    var visible = window.ZinemaFilmsOrdre.ranger(
+      allFilms.filter(function (f) { return estDans(f, activeFilter); }),
+      activeFilter
+    );
 
     /* Un filtre n'apparaît que s'il a des films : jamais de rubrique
        vide dans le tableau. */

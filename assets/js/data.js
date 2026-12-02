@@ -300,6 +300,9 @@
     "language,subtitles,ageRating,typeDeFilm,genres,status,statuts" +
     ",releaseDate,projectionDate,projectionHeure,synopsis,poster,stillImages,trailerUrl," +
     "presence,presenceDate," +
+    /* Le jour où la fiche a été créée : la page Films range « À
+       l'affiche » par date d'arrivée (assets/js/films-ordre.js). */
+    "_createdAt," +
     'price,sumupCheckoutUrl,presseUrl';
 
   var CHAMPS_SEANCE =
