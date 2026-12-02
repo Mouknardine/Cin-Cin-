@@ -10,7 +10,8 @@
 
    La page n'affiche que les événements en cours ou à venir : ceux
    dont le dernier jour est passé s'archivent tout seuls dans le
-   Studio, sans rien décocher.
+   Studio, sans rien décocher. Le dernier mis en ligne vient en haut
+   (voir evenements-ordre.js).
 
    Sous les affiches viennent les films que la page annonce
    d'elle-même — ceux qui sortent prochainement, et ceux qui passent
@@ -71,7 +72,7 @@
         return;
       }
 
-      var rangees = evenements
+      var rangees = window.ZinemaEvenementsOrdre.ranger(evenements)
         .filter(function (a) { return a && a.title; })
         .map(Detail.bandeHTML)
         .join("");

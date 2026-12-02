@@ -126,6 +126,31 @@ verifier(
   0,
 );
 
+/* Signalé par le cinéma le 2 décembre 2026 : le flyer du Marché de
+   Noël, publié sous Événements, ne montait pas sur l'accueil. Le mur
+   ne gardait que les trois événements les plus proches ; le Marché
+   était le quatrième. Les événements à venir de ce jour-là, dans
+   l'ordre où Sanity les envoie (par premier jour). */
+verifier(
+  "tous les événements à venir montent sur le mur, le quatrième compris (Marché de Noël)",
+  selection(
+    [],
+    [
+      { title: "Le Cosmic Impro Club est au Zinéma", image: paysage },
+      { title: "CUMBIA DEL ZINEMA", image: paysage },
+      { title: "MILONGA DEL ZINEMA", image: paysage },
+      { title: 'MARCHE DE NOËL "FÊTE-LE-TOI-MÊME"', image: vertical },
+    ],
+    [],
+  ).map((i) => i.title),
+  [
+    "Le Cosmic Impro Club est au Zinéma",
+    "CUMBIA DEL ZINEMA",
+    "MILONGA DEL ZINEMA",
+    'MARCHE DE NOËL "FÊTE-LE-TOI-MÊME"',
+  ],
+);
+
 /* ------------------------------------------------------------------
    Le type d'un événement. La page de détail est chargée telle quelle,
    avec ses deux scripts d'appui (couleurs, rendu) et une page vide.

@@ -109,7 +109,11 @@
       });
 
     /* Le visuel vertical de l'événement s'il en a un — c'est le
-       format du mur —, sinon son visuel principal. */
+       format du mur —, sinon son visuel principal. Tous les
+       événements en cours ou à venir montent sur le mur : il n'en
+       gardait que trois, et le cinéma ne comprenait pas pourquoi le
+       flyer du Marché de Noël, le quatrième, n'y était pas
+       (2 décembre 2026). */
     var eventItems = (evenements || [])
       .map(function (e) {
         var visuel = isRealImage(e.imageAccueil) ? e.imageAccueil : e.image;
@@ -117,8 +121,7 @@
       })
       .filter(function (item) {
         return isRealImage(item.poster);
-      })
-      .slice(0, 3);
+      });
 
     return filmItems.concat(eventItems);
   }

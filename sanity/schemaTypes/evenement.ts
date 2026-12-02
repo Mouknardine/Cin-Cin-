@@ -103,7 +103,7 @@ export const evenement = defineType({
       type: "date",
       options: { dateFormat: "dddd D MMMM YYYY" },
       description:
-        "Le jour où l'événement commence. Le site l'écrit sur l'événement (« du … au … ») et range les événements dans cet ordre. L'événement est visible sur le site dès sa publication, même avant ce jour : on peut l'annoncer à l'avance.",
+        "Le jour où l'événement commence. Le site l'écrit sur l'événement (« du … au … »). Sur la page Événements, le dernier événement créé apparaît tout en haut. L'événement est visible sur le site dès sa publication, même avant ce jour : on peut l'annoncer à l'avance.",
       initialValue: AUJOURDHUI,
       validation: (Rule) => Rule.required().error("Indiquez le premier jour."),
     }),

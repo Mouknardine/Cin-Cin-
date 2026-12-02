@@ -311,7 +311,9 @@
     'presence,presenceDate}';
 
   var CHAMPS_EVENEMENT =
-    '_id,title,"slug":coalesce(slug.current,_id),"typeNom":typeEvenement,category,dateDebut,dateFin,image,imageAccueil,excerpt,body,' +
+    /* _createdAt : la page Événements montre le dernier mis en ligne
+       en haut (assets/js/evenements-ordre.js). */
+    '_id,_createdAt,title,"slug":coalesce(slug.current,_id),"typeNom":typeEvenement,category,dateDebut,dateFin,image,imageAccueil,excerpt,body,' +
     'linkUrl,linkLabel,"rendezVous":rendezVous[defined(date)]{date,heure,salle},' +
     '"films":films[]->{_id,"slug":coalesce(slug.current,_id),title,poster}';
 
