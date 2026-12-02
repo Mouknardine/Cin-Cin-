@@ -30,12 +30,12 @@
      assez grand pour lire « Offrez des places de cinéma » sur un
      téléphone, assez petit pour laisser voir l'affiche. Tous les
      macarons ont la même taille, comme une planche d'autocollants.
-     Agrandis à la demande d'Eliott (2 décembre 2026) : 140 px au
-     lieu de 96 sur téléphone (c'est le minimum qui joue), environ
-     210 au lieu de 167 sur un ordinateur portable. */
-  var PART_DE_LA_COLONNE = 0.7;
-  var DIAMETRE_MIN = 140;
-  var DIAMETRE_MAX = 230;
+     Agrandis en trois fois à la demande d'Eliott (2 décembre 2026) :
+     165 px au lieu de 96 sur téléphone (c'est le minimum qui joue),
+     environ 250 au lieu de 167 sur un ordinateur portable. */
+  var PART_DE_LA_COLONNE = 0.82;
+  var DIAMETRE_MIN = 165;
+  var DIAMETRE_MAX = 270;
 
   /* De combien le centre rentre dans l'affiche depuis son coin, en
      part du diamètre. Le rond est presque centré sur le coin : il
