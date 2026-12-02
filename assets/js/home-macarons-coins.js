@@ -29,10 +29,13 @@
   /* Le diamètre, en part de la colonne la plus étroite du mur :
      assez grand pour lire « Offrez des places de cinéma » sur un
      téléphone, assez petit pour laisser voir l'affiche. Tous les
-     macarons ont la même taille, comme une planche d'autocollants. */
-  var PART_DE_LA_COLONNE = 0.55;
-  var DIAMETRE_MIN = 96;
-  var DIAMETRE_MAX = 180;
+     macarons ont la même taille, comme une planche d'autocollants.
+     Agrandis d'un quart à la demande d'Eliott (2 décembre 2026) :
+     120 px au lieu de 96 sur téléphone, environ 210 au lieu de 167
+     sur un ordinateur portable. */
+  var PART_DE_LA_COLONNE = 0.7;
+  var DIAMETRE_MIN = 120;
+  var DIAMETRE_MAX = 230;
 
   /* De combien le centre rentre dans l'affiche depuis son coin, en
      part du diamètre. Le rond est presque centré sur le coin : il
