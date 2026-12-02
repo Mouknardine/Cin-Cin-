@@ -6,6 +6,7 @@ import {
   CogIcon,
   CreditCardIcon,
   HomeIcon,
+  ImagesIcon,
   PlayIcon,
   RemoveCircleIcon,
   SparklesIcon,
@@ -21,8 +22,8 @@ import { FILTRE_PROJECTION_A_VENIR } from "./plugins/planification/utils/project
    Deux règles, et rien d'autre :
 
    1. Chaque entrée porte le nom de la page du site où son contenu
-      apparaît — Films, Agenda, Événements, Location, Histoire,
-      Membership, Infos. Aucun mot inventé.
+      apparaît — Accueil, Films, Agenda, Événements, Location,
+      Histoire, Membership, Infos. Aucun mot inventé.
 
    2. Une chose, un seul endroit. Pas de liste qui répète une autre
       liste, pas de raccourci qui rouvre une fiche déjà accessible
@@ -47,6 +48,20 @@ export const deskStructure: StructureResolver = (S) =>
   S.list()
     .title("Zinéma")
     .items([
+      /* ---------------- Accueil ----------------
+         Le mur d'affiches se remplit tout seul (films et événements).
+         Seuls s'y ajoutent à la main les macarons collés par-dessus,
+         une fiche par campagne : la plus récente en haut. */
+      S.listItem()
+        .id("accueil")
+        .title("Accueil")
+        .icon(ImagesIcon)
+        .child(
+          S.documentTypeList("macarons")
+            .title("Macarons de l'accueil")
+            .defaultOrdering([{ field: "premierJour", direction: "desc" }])
+        ),
+
       /* ---------------- Films ----------------
          Une seule liste : chaque ligne affiche déjà l'affiche, le
          titre, l'état du film et sa réalisation. Quatre sous-listes

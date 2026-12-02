@@ -100,10 +100,12 @@ y crée est publié directement, sans passer par un brouillon.
 
 ## Le menu du Studio
 
-Huit entrées, pas une de plus. Chacune porte le nom de la page du site
+Neuf entrées, pas une de plus. Chacune porte le nom de la page du site
 où son contenu apparaît, et **rien n'existe à deux endroits**.
 
 ```
+Accueil               les macarons collés sur le mur d'affiches,
+                      une fiche par campagne
 Films                 les fiches de film — et, dans chaque fiche, ses horaires
 Agenda                Séances à venir · Séances passées
 Événements            cycles, brunchs, séances spéciales — et les films
@@ -195,6 +197,39 @@ projection extraordinaire de la fiche du film ; son champ **« Séance en
 présence de… »** (le jour indiqué, ou toutes les séances sans jour) ; et
 la **« Mention particulière »** d'une séance (Agenda → la séance).
 
+## Les macarons de l'accueil (invitations à offrir, campagnes)
+
+Le mur d'affiches de l'accueil se remplit tout seul. On peut y **coller
+des macarons ronds** par-dessus : le site les pose de travers sur le
+coin de quelques affiches, comme des autocollants, à peu près un par
+écran. Ils défilent avec le mur et ne bougent jamais tout seuls.
+Demande du cinéma du 2 décembre 2026, pour les invitations de Noël.
+
+**Une fiche par campagne** : **Accueil → +**.
+
+1. **Nom de la campagne** : pour vous y retrouver, il n'apparaît pas sur
+   le site (ex. « Invitations de Noël 2026 »).
+2. **Les macarons** : une image par macaron, par exemple une par
+   couleur. Le site les découpe en rond et les fait passer chacun à son
+   tour. Le mieux : une image carrée, le rond bord à bord. Si l'image a
+   des marges, on la recadre sur le rond dans le Studio (outil de
+   recadrage de l'image), sans redemander le fichier.
+   Dans **« Décrire l'image en une phrase »**, on recopie le texte du
+   macaron : c'est l'annonce elle-même pour les personnes aveugles. Le
+   Studio refuse de publier sans lui.
+3. **Premier jour** et **Dernier jour** : les macarons montent sur le
+   mur le premier jour et en redescendent tout seuls le lendemain du
+   dernier. Sans dernier jour, ils restent jusqu'à ce qu'on retire la
+   fiche du site (**Unpublish**).
+4. **Où mène un clic** (facultatif) : vide, le macaron se regarde et ne
+   mène nulle part. Sinon, l'adresse d'une page, par exemple la page
+   Infos pour les horaires de la caisse.
+5. **Publish**.
+
+On peut préparer la campagne suivante à l'avance : elle attend son
+premier jour. Si deux campagnes se chevauchent, leurs macarons se
+partagent le mur.
+
 ## Les rendez-vous qui reviennent (match d'impro, ciné-club…)
 
 Un événement en plusieurs soirs (le Cosmic Impro Club, un ciné-club)
@@ -271,6 +306,9 @@ répéter. Pour les modifier, il faut passer par l'agence.
 - **Ce qui remonte sur l'accueil** : les films à l'affiche d'abord, puis les
   avant-premières et premières, les cycles et les films annoncés ; à égalité, celui dont la
   prochaine séance est la plus proche. Plus aucune case « mettre en avant ».
+- **Où se collent les macarons** de l'accueil : sur le coin des affiches,
+  à cheval sur le trait entre deux colonnes, jamais au bord de l'écran ni
+  l'un sur l'autre, un visible dès l'arrivée sur le site.
 - **La taille des affiches** dans les grilles : le site s'en charge.
 - **L'archivage** des séances, des films terminés et des événements passés :
   par les dates et le statut.

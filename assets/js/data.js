@@ -427,7 +427,21 @@
       });
     },
 
-    /** Les étapes de la frise de la page Histoire. */
+    /** Les macarons à coller sur le mur de l'accueil aujourd'hui :
+        ceux des campagnes dont la période comprend ce jour (Studio,
+        rubrique « Accueil »). Le lendemain du dernier jour, ils s'en
+        vont tout seuls. Mis à plat dans home-macarons.js. */
+    getMacarons: function () {
+      return cachee("macarons", function () {
+        return sanityFetch(
+          '*[_type == "macarons" && (!defined(premierJour) || premierJour <= $today) && ' +
+            "(!defined(dernierJour) || dernierJour >= $today)] | order(_createdAt asc)" +
+            '{lien,"images": images[defined(asset)]}',
+          { today: aujourdhui() }
+        );
+      });
+    },
+
     /** La page Histoire : la phrase d'accueil et les étapes de la
         frise, dans une seule fiche. */
     getHistoire: function () {

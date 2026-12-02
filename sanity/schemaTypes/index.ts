@@ -4,6 +4,7 @@ import { film } from "./film";
 import { screening } from "./screening";
 import { sansFilm } from "./sansFilm";
 import { evenement } from "./evenement";
+import { macarons } from "./macarons";
 import { histoire } from "./histoire";
 import { siteSettings } from "./siteSettings";
 import { abonnements } from "./abonnements";
@@ -20,6 +21,8 @@ export const schemaTypes = [
   // Vacances, projection privée : posées dans la grille à la place d'un film
   sansFilm,
   evenement,
+  // Les macarons collés sur le mur de l'accueil, une fiche par campagne
+  macarons,
 
   // Documents uniques (une seule fiche pour tout le site)
   siteSettings,

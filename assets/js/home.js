@@ -9,8 +9,9 @@
 
    Ici : le défilement infini, et lui seul. La forme du mur vit
    dans home-grille.js, la répartition des affiches dans ses cases
-   dans home-mur.js, et le choix de ce qui monte sur le mur dans
-   home-choix.js.
+   dans home-mur.js, le choix de ce qui monte sur le mur dans
+   home-choix.js, et les macarons collés par-dessus dans
+   home-macarons-coins.js et home-macarons.js.
    ============================================================ */
 (function () {
   "use strict";
@@ -19,6 +20,8 @@
   var app = document.getElementById("app");
   var G = window.ZinemaHomeGrille;
   var M = window.ZinemaHomeMur;
+  var K = window.ZinemaHomeMacaronsCoins;
+  var P = window.ZinemaHomeMacarons;
 
   /* Seize copies du cycle empilées, et l'on se tient toujours vers
      la huitième : le visiteur peut défiler longtemps dans les deux
@@ -26,7 +29,7 @@
   var COPIES = 16;
   var JUMP = 8;
 
-  function buildCanvas(items) {
+  function buildCanvas(items, macarons) {
     app.innerHTML =
       '<div class="home-canvas">' +
       '<div class="home-canvas__scroll"><div class="home-canvas__track"><div class="home-canvas__stage"></div></div></div>' +
@@ -62,6 +65,7 @@
 
       var cases = G.casesDuCycle(g);
       var afficheDe = M.construire(items, g, JUMP);
+      var poses = K.placements(g);
       var ecran = scrollEl.clientHeight || window.innerHeight;
 
       var html = "";
@@ -83,6 +87,9 @@
             G.caseHTML(root, afficheDe(c.colonne, c.rang, copie), priority) +
             "</div>";
         }
+        /* Les macarons après les affiches de la copie : collés
+           par-dessus, jamais à la place d'une affiche. */
+        html += P.coucheHTML(macarons, poses, copie, JUMP, ecran);
         html += "</div>";
       }
       stageEl.innerHTML = html;
@@ -153,8 +160,11 @@
 
   app.innerHTML = '<div class="home-canvas"></div>';
 
-  Promise.all([D.getFilms(), D.getEvenements(), D.getScreenings()]).then(function (r) {
+  Promise.all([D.getFilms(), D.getEvenements(), D.getScreenings(), D.getMacarons()]).then(function (r) {
     var films = r[0], evenements = r[1], seances = r[2];
+    /* Macarons injoignables : le mur s'affiche sans eux, il ne
+       manque qu'une annonce. */
+    var macarons = D.estUneErreur(r[3]) ? [] : P.aplatir(r[3]);
 
     if (D.estUneErreur(films)) {
       app.innerHTML = R.etatErreur();
@@ -175,6 +185,6 @@
       return;
     }
 
-    buildCanvas(items);
+    buildCanvas(items, macarons);
   });
 })();

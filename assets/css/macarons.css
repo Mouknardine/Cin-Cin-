@@ -1,0 +1,51 @@
+/* ------------------------------------------------------------
+   Accueil — les macarons collés sur le mur
+   ------------------------------------------------------------
+   Un autocollant rond, posé de travers sur le coin d'une affiche
+   (où et de combien : home-macarons-coins.js). Ni ombre ni
+   bordure : un autocollant est plat. C'est son débord par-dessus
+   le trait noir qui dit qu'il est collé, pas un effet de relief.
+
+   Rien ne bouge tout seul : le macaron défile avec le mur, et
+   c'est tout. */
+.macaron {
+  position: absolute;
+  /* Au-dessus des affiches de TOUTES les copies du mur : un macaron
+     collé en bas d'une copie déborde sur la suivante, qui est
+     dessinée après lui et le cacherait sinon. */
+  z-index: 1;
+  display: block;
+  border-radius: 50%;
+  transform: rotate(var(--macaron-angle, 0deg));
+}
+
+/* Le cercle est taillé ici, quel que soit le fichier déposé dans le
+   Studio : un JPEG aux coins blancs devient rond lui aussi. */
+.macaron__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  /* On le colle, on ne le décolle pas : pas de glisser-déposer de
+     l'image à la souris. */
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Un macaron qui mène quelque part s'enfonce sous le doigt, comme
+   tout ce qui se presse sur le site. Aucun survol qui le soulève :
+   il est collé. */
+.macaron--lien {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.14s ease-out;
+}
+.macaron--lien:active {
+  transform: rotate(var(--macaron-angle, 0deg)) scale(0.97);
+}
+/* Le rose du clavier, le même repère que le nom du cinéma en haut
+   de page : il ne s'allume qu'en tabulant. Le contour suit le
+   cercle. */
+.macaron--lien:focus-visible {
+  outline: var(--ligne) solid var(--rose-fluo);
+  outline-offset: var(--ligne);
+}
