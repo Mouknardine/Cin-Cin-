@@ -9,7 +9,9 @@
 
    Trois promesses :
    1. Rien ne bouge tout seul. Le macaron est collé, il défile avec
-      les affiches, et c'est tout.
+      les affiches, et tourne sur lui-même quand on fait défiler la
+      page (demande d'Eliott, 2 décembre 2026) : au repos, il est
+      immobile.
    2. Le mur reste lisible : à peu près un macaron par écran, à
       cheval sur le trait entre deux colonnes, jamais au bord de
       l'écran, jamais deux l'un sur l'autre.
@@ -47,6 +49,12 @@
 
   /* De travers, et jamais deux fois du même angle à la suite. */
   var ANGLES = [-8, 6, -11, 9, -5, 12];
+
+  /* Combien de pixels de défilement pour un tour complet : un peu
+     plus d'un demi-tour par écran, sur téléphone comme sur
+     ordinateur. Le macaron roule avec le mur, il ne tourbillonne
+     pas. */
+  var PIXELS_PAR_TOUR = 1800;
 
   function diametre(g) {
     var plusEtroite = Infinity;
@@ -127,8 +135,22 @@
     return (tour * parCycle + j) % nombre;
   }
 
+  /** De combien les macarons ont tourné, en degrés, quand le mur est
+      défilé de y pixels. Le défilement infini se recale de « saut »
+      cycles d'un coup (home.js) : le nombre de tours sur cette
+      distance est donc arrondi à un entier, et le recalage tombe sur
+      le même angle. Sinon, chaque macaron sauterait d'un cran. */
+  function angleDuDefilement(y, cycle, saut) {
+    var periode = saut * cycle;
+    if (!(periode > 0)) return 0;
+    var tours = Math.max(1, Math.round(periode / PIXELS_PAR_TOUR));
+    var angle = ((y / periode) * tours * 360) % 360;
+    return Math.round((angle < 0 ? angle + 360 : angle) * 10) / 10;
+  }
+
   global.ZinemaHomeMacaronsCoins = {
     placements: placements,
     rangDuMacaron: rangDuMacaron,
+    angleDuDefilement: angleDuDefilement,
   };
 })(window);

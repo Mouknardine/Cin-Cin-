@@ -13,8 +13,10 @@
      - jamais deux macarons l'un sur l'autre, d'un cycle à l'autre
        compris ;
      - un macaron visible dès l'arrivée sur le site ;
-     - aucun macaron qui change sous les yeux quand le défilement
-       infini se recale ;
+     - aucun macaron qui change, ni ne saute d'un cran dans sa
+       rotation, quand le défilement infini se recale ;
+     - une rotation au défilement ni trop lente ni trop rapide, et
+       aucune pour qui a demandé moins d'animations ;
      - l'image découpée sur le recadrage choisi dans le Studio ;
      - aucun lien « javascript: », aucun texte non échappé.
 
@@ -23,9 +25,10 @@
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
-function chargerLeSite() {
+function chargerLeSite(mouvementReduit = false) {
   const fenetre = {
     addEventListener: () => {},
+    matchMedia: (requete) => ({ matches: mouvementReduit && requete.includes("reduce") }),
     location: { href: "https://www.zinema.ch/" },
     ZinemaData: { projectId: "vle63mzm", dataset: "production" },
   };
@@ -175,6 +178,54 @@ verifier(
   Coins.rangDuMacaron(0, SAUT, 2, 5, SAUT),
   0,
 );
+
+console.log("\nLa rotation au défilement");
+
+let memeAngleAuRecalage = true;
+let arriveeDroite = true;
+let vitesseJuste = true;
+for (const ecran of ECRANS) {
+  const g = Grille.grille(ecran.largeur);
+  for (let y = 0; y < g.cycle * 4; y += 37) {
+    const ici = Coins.angleDuDefilement(SAUT * g.cycle + y, g.cycle, SAUT);
+    const plusBas = Coins.angleDuDefilement(2 * SAUT * g.cycle + y, g.cycle, SAUT);
+    const ecart = Math.abs(ici - plusBas) % 360;
+    if (Math.min(ecart, 360 - ecart) > 0.2) memeAngleAuRecalage = false;
+  }
+  /* À l'arrivée (home.js, startTop), le macaron a sa pente de départ. */
+  const arrivee = Coins.angleDuDefilement(SAUT * g.cycle - g.ligne, g.cycle, SAUT);
+  if (Math.min(arrivee, 360 - arrivee) > 2) arriveeDroite = false;
+  /* La vitesse se mesure au doigt, pas à l'écran : entre 1 500 et
+     2 100 pixels défilés pour un tour, sur toutes les largeurs. Un
+     écran de téléphone fait ainsi tourner d'un tiers à un demi-tour. */
+  const depart = SAUT * g.cycle;
+  let parcouru = 0;
+  for (let y = depart; y < depart + 400; y += 1) {
+    const pas = Coins.angleDuDefilement(y + 1, g.cycle, SAUT) - Coins.angleDuDefilement(y, g.cycle, SAUT);
+    parcouru += pas < -180 ? pas + 360 : pas;
+  }
+  const pixelsParTour = (400 / parcouru) * 360;
+  if (pixelsParTour < 1500 || pixelsParTour > 2100) vitesseJuste = false;
+}
+verifier("le recalage du défilement tombe sur le même angle : aucun macaron ne saute", memeAngleAuRecalage, true);
+verifier("à l'arrivée, chaque macaron garde sa pente de départ", arriveeDroite, true);
+verifier("un tour pour 1 500 à 2 100 pixels défilés, sur toutes les largeurs", vitesseJuste, true);
+
+function sceneDeTest() {
+  const ecrits = [];
+  const macaron = () => ({ style: { setProperty: (nom, valeur) => ecrits.push([nom, valeur]) } });
+  return { ecrits, querySelectorAll: () => [macaron(), macaron()] };
+}
+const scene = sceneDeTest();
+Macarons.tourner(scene, 500, 1000, SAUT);
+verifier(
+  "en défilant, chaque macaron reçoit le même angle",
+  scene.ecrits.map(([nom]) => nom).concat(scene.ecrits[0][1] === scene.ecrits[1][1]),
+  ["--macaron-tour", "--macaron-tour", true],
+);
+const sceneCalme = sceneDeTest();
+chargerLeSite(true).ZinemaHomeMacarons.tourner(sceneCalme, 500, 1000, SAUT);
+verifier("moins d'animations demandé : les macarons ne tournent pas", sceneCalme.ecrits.length, 0);
 
 console.log("\nL'image du macaron");
 

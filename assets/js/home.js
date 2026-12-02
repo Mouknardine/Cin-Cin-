@@ -100,6 +100,7 @@
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         scrollEl.scrollTo({ top: startTop(), left: 0, behavior: "instant" });
+        P.tourner(stageEl, scrollEl.scrollTop, g.cycle, JUMP);
       });
     });
 
@@ -128,6 +129,7 @@
           var y = scrollEl.scrollTop;
           var max = scrollEl.scrollHeight - scrollEl.clientHeight;
           if (y < c * 2 || y > max - c * 2) recentre();
+          P.tourner(stageEl, scrollEl.scrollTop, c, JUMP);
           ticking = false;
         });
       },
@@ -150,6 +152,7 @@
         largeurConnue = scrollEl.clientWidth;
         layout();
         scrollEl.scrollTo({ top: startTop(), left: 0, behavior: "instant" });
+        P.tourner(stageEl, scrollEl.scrollTop, g.cycle, JUMP);
       }, 150);
     });
   }

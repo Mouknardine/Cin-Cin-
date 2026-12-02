@@ -202,7 +202,9 @@ la **« Mention particulière »** d'une séance (Agenda → la séance).
 Le mur d'affiches de l'accueil se remplit tout seul. On peut y **coller
 des macarons ronds** par-dessus : le site les pose de travers sur le
 coin de quelques affiches, comme des autocollants, à peu près un par
-écran. Ils défilent avec le mur et ne bougent jamais tout seuls.
+écran. Ils défilent avec le mur et tournent sur eux-mêmes pendant qu'on
+le fait défiler ; au repos, ils sont immobiles (et ne tournent jamais
+pour qui a demandé à son appareil de réduire les animations).
 Demande du cinéma du 2 décembre 2026, pour les invitations de Noël.
 
 **Une fiche par campagne** : **Accueil → +**.
@@ -211,9 +213,11 @@ Demande du cinéma du 2 décembre 2026, pour les invitations de Noël.
    le site (ex. « Invitations de Noël 2026 »).
 2. **Les macarons** : une image par macaron, par exemple une par
    couleur. Le site les découpe en rond et les fait passer chacun à son
-   tour. Le mieux : une image carrée, le rond bord à bord. Si l'image a
-   des marges, on la recadre sur le rond dans le Studio (outil de
-   recadrage de l'image), sans redemander le fichier.
+   tour. Le mieux : un PNG détouré (fond transparent), carré et centré
+   sur le rond, pour qu'il tourne sur place. Si l'image a des marges, on
+   la recadre sur le rond dans le Studio (outil de recadrage de
+   l'image), sans redemander le fichier. Les macarons de Noël 2026,
+   détourés, sont dans `Client/Zinema/macarons-noel-2026/`.
    Dans **« Décrire l'image en une phrase »**, on recopie le texte du
    macaron : c'est l'annonce elle-même pour les personnes aveugles. Le
    Studio refuse de publier sans lui.

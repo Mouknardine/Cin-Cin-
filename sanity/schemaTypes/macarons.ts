@@ -71,7 +71,7 @@ export const macarons = defineType({
       title: "Les macarons",
       type: "array",
       description:
-        "Une image par macaron (par exemple une par couleur). Le site les découpe en rond et les colle de travers sur le coin de quelques affiches du mur, chacun à son tour. Le mieux : une image carrée, le macaron bord à bord. Si l'image a des marges autour du rond, recadrez-la sur le rond avec l'outil de recadrage de l'image.",
+        "Une image par macaron (par exemple une par couleur). Le site les découpe en rond et les colle de travers sur le coin de quelques affiches du mur, chacun à son tour. Le mieux : un PNG détouré (fond transparent), carré et centré sur le rond, car le macaron tourne sur lui-même quand on fait défiler la page. Si l'image a des marges autour du rond, recadrez-la sur le rond avec l'outil de recadrage de l'image.",
       of: [
         defineArrayMember({
           type: "imageZinema",

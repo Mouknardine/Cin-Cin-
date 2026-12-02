@@ -127,10 +127,28 @@
     return html;
   }
 
+  /* ---------------- La rotation au défilement ----------------
+     Le visiteur qui a demandé à son appareil de réduire les
+     animations garde des macarons penchés et immobiles. */
+  var mouvementReduit = global.matchMedia ? global.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+  /** Fait tourner les macarons du mur selon le défilement. Appelé à
+      chaque image du défilement : quelques dizaines de macarons au
+      plus, une seule valeur écrite sur chacun. */
+  function tourner(scene, y, cycle, saut) {
+    if (mouvementReduit && mouvementReduit.matches) return;
+    var angle = global.ZinemaHomeMacaronsCoins.angleDuDefilement(y, cycle, saut) + "deg";
+    var macarons = scene.querySelectorAll(".macaron");
+    for (var i = 0; i < macarons.length; i++) {
+      macarons[i].style.setProperty("--macaron-tour", angle);
+    }
+  }
+
   global.ZinemaHomeMacarons = {
     urlDuMacaron: urlDuMacaron,
     lienSur: lienSur,
     aplatir: aplatir,
     coucheHTML: coucheHTML,
+    tourner: tourner,
   };
 })(window);

@@ -6,8 +6,9 @@
    bordure : un autocollant est plat. C'est son débord par-dessus
    le trait noir qui dit qu'il est collé, pas un effet de relief.
 
-   Rien ne bouge tout seul : le macaron défile avec le mur, et
-   c'est tout. */
+   Il tourne sur lui-même quand on fait défiler le mur, et
+   seulement alors : --macaron-tour suit le défilement
+   (home-macarons.js), --macaron-angle est sa pente de départ. */
 .macaron {
   position: absolute;
   /* Au-dessus des affiches de TOUTES les copies du mur : un macaron
@@ -16,11 +17,18 @@
   z-index: 1;
   display: block;
   border-radius: 50%;
-  transform: rotate(var(--macaron-angle, 0deg));
+  /* Aucune transition ici : l'angle suit le défilement image par
+     image, une transition le ferait traîner derrière le doigt. */
+  transform: rotate(calc(var(--macaron-angle, 0deg) + var(--macaron-tour, 0deg)));
+  /* Tourné par la carte graphique, sans redessiner l'image à chaque
+     image du défilement. Quelques dizaines de macarons au plus. */
+  will-change: transform;
 }
 
 /* Le cercle est taillé ici, quel que soit le fichier déposé dans le
-   Studio : un JPEG aux coins blancs devient rond lui aussi. */
+   Studio : un JPEG aux coins blancs devient rond lui aussi. Un PNG
+   détouré, lui, n'a rien à perdre : son dessin tient dans le
+   cercle. */
 .macaron__image {
   display: block;
   width: 100%;
@@ -33,14 +41,17 @@
 }
 
 /* Un macaron qui mène quelque part s'enfonce sous le doigt, comme
-   tout ce qui se presse sur le site. Aucun survol qui le soulève :
-   il est collé. */
+   tout ce qui se presse sur le site. C'est l'image qui s'enfonce,
+   pas le macaron : sa rotation, elle, ne doit jamais être animée.
+   Aucun survol qui le soulève : il est collé. */
 .macaron--lien {
   -webkit-tap-highlight-color: transparent;
+}
+.macaron--lien .macaron__image {
   transition: transform 0.14s ease-out;
 }
-.macaron--lien:active {
-  transform: rotate(var(--macaron-angle, 0deg)) scale(0.97);
+.macaron--lien:active .macaron__image {
+  transform: scale(0.97);
 }
 /* Le rose du clavier, le même repère que le nom du cinéma en haut
    de page : il ne s'allume qu'en tabulant. Le contour suit le
@@ -48,4 +59,16 @@
 .macaron--lien:focus-visible {
   outline: var(--ligne) solid var(--rose-fluo);
   outline-offset: var(--ligne);
+}
+
+/* Le visiteur a demandé moins d'animations : les macarons restent
+   penchés, immobiles, et ne s'enfoncent plus. */
+@media (prefers-reduced-motion: reduce) {
+  .macaron {
+    transform: rotate(var(--macaron-angle, 0deg));
+    will-change: auto;
+  }
+  .macaron--lien:active .macaron__image {
+    transform: none;
+  }
 }

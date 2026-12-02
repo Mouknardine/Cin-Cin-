@@ -1,0 +1,2 @@
+MV-06 | assets/js/home-macarons.js | Les macarons de l'accueil tournent, mais seulement pendant que le visiteur fait défiler le mur, jamais seuls ni en boucle. Demande explicite d'Eliott le 02.12.2026 ; arrêté sous prefers-reduced-motion (assets/css/macarons.css).
+MV-11 | assets/js/home-macarons.js | Rotation sur place liée au défilement : rien ne se déplace, le défilement n'est jamais détourné. Demande explicite d'Eliott le 02.12.2026 ; arrêtée sous prefers-reduced-motion.
