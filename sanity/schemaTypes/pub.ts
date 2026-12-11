@@ -12,7 +12,8 @@ import { defineField, defineType } from "sanity";
    Une pub n'a donc aucune date. Elle s'affiche sur la page
    Événements et sur le mur de l'accueil, au même endroit et de la
    même façon qu'un événement, mais sans date. Elle reste en ligne
-   jusqu'à ce qu'on la supprime.
+   jusqu'à ce qu'on la supprime. Comme un événement, elle peut être
+   rappelée dans chaque newsletter (case « rappel »).
    ============================================================ */
 export const pub = defineType({
   name: "pub",
@@ -39,6 +40,14 @@ export const pub = defineType({
       type: "imageZinema",
       description:
         "La version portrait (en hauteur) du visuel, pour le mur d'affiches de la page d'accueil. Laissez vide pour reprendre le visuel ci-dessus.",
+    }),
+    defineField({
+      name: "rappelNewsletter",
+      title: "Le rappeler dans chaque newsletter",
+      type: "boolean",
+      initialValue: false,
+      description:
+        "Cochée, cette case annonce la pub dans chaque newsletter, dans la rubrique « Rendez-vous », sans date.",
     }),
     defineField({
       name: "excerpt",

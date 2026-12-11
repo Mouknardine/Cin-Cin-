@@ -38,10 +38,14 @@ export const JOURS_D_AVANCE_DU_RAPPEL = 28
 /**
  * Tous les événements qui pourraient concerner la newsletter : commencés au
  * plus tard à l'horizon du rappel, et pas encore finis le jour de l'envoi.
+ * S'y ajoutent les pubs permanentes cochées « rappel » : sans date, elles
+ * sont annoncées chaque semaine, sans date, comme l'était une information
+ * sans dernier jour (11 décembre 2026).
  * Le tri fin se fait ensuite, en JavaScript. Attend $envoi et $horizon.
  */
-export const REQUETE_EVENEMENTS = `*[_type == "evenement"
-  && dateDebut <= $horizon && (!defined(dateFin) || dateFin >= $envoi)]
+export const REQUETE_EVENEMENTS = `*[(_type == "evenement"
+  && dateDebut <= $horizon && (!defined(dateFin) || dateFin >= $envoi))
+  || (_type == "pub" && rappelNewsletter == true)]
   | order(dateDebut asc){
     _id,
     "titre": title,
@@ -88,7 +92,11 @@ export function aLieuEntre(evenement: EvenementNewsletter, debut: string, fin: s
   return Boolean(evenement.dateFin) && premier <= fin && evenement.dateFin! >= debut
 }
 
-/** Les événements que la newsletter annonce, dans l'ordre de leur premier jour. */
+/**
+ * Les événements que la newsletter annonce, dans l'ordre de leur premier jour.
+ * Une pub permanente n'a pas de premier jour : cochée « rappel », elle est
+ * toujours annoncée.
+ */
 export function evenementsAnnonces(
   evenements: readonly EvenementNewsletter[],
   envoi: string,
@@ -100,8 +108,7 @@ export function evenementsAnnonces(
     (evenement) =>
       aLieuEntre(evenement, envoi, finSemaine) ||
       (evenement.rappel === true &&
-        Boolean(evenement.dateDebut) &&
-        evenement.dateDebut! <= horizon &&
+        (!evenement.dateDebut || evenement.dateDebut <= horizon) &&
         rappelables.has(evenement._id)),
   )
 }

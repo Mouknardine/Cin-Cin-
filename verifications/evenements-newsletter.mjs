@@ -184,6 +184,23 @@ verifier(
   /Le Cosmic Impro Club, <span class="mention">[^<]*<\/span><\/span><\/td><td class="salle">Hall-Bar/.test(feuille),
 )
 
+/* Les pubs permanentes (11 décembre 2026). La pub étudiants était avant un
+   événement sans dernier jour, coché « rappel » : la newsletter l'annonçait
+   chaque semaine, sans date. Devenue pub, rien ne doit changer. */
+const AVEC_PUBS = [
+  ...DATASET,
+  {_type: 'pub', _id: 'etudiants', title: 'Étudiants à 10 francs', rappelNewsletter: true, excerpt: 'Sur présentation de la carte.'},
+  {_type: 'pub', _id: 'pub-sans-rappel', title: 'Pub sans rappel', excerpt: 'Non.'},
+]
+const avecPubs = await chargerNewsletter({fetch: (requete, params) => groq(requete, AVEC_PUBS, params)}, DEBUT)
+const annoncees = avecPubs.rendezVous.map((e) => e._id)
+verifier('une pub cochée « rappel » est annoncée, une pub non cochée non', [annoncees.includes('etudiants'), annoncees.includes('pub-sans-rappel')], [true, false])
+verifier('les événements annoncés restent les mêmes', annoncees.filter((id) => id !== 'etudiants'), ['lundi', 'cosmic-impro', 'cumbia', 'plus-tard'])
+verifier('une pub n’a aucune date sous son titre', periodeEnClair(avecPubs.rendezVous.find((e) => e._id === 'etudiants'), ENVOI), null)
+const rubriqueAvecPub = construireNewsletter(avecPubs, {projectId: 'test', dataset: 'production'}).split('>RENDEZ-VOUS<')[1] ?? ''
+verifier('la pub est dans la rubrique « Rendez-vous », avec le lien de sa page', rubriqueAvecPub.includes('evenements/?e=etudiants'))
+verifier('aucune soirée de pub dans la grille du programme', avecPubs.programme.length, chargees.programme.length)
+
 /* Un événement modifié mais pas publié existe en deux versions : une seule passe. */
 const DEUX_VERSIONS = [
   {_id: 'impro', titre: 'Publié'},
