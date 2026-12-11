@@ -47,8 +47,10 @@
     return Object.prototype.hasOwnProperty.call(anciensTypes, ancien) ? anciensTypes[ancien] : "";
   }
 
-  /* « du 3 au 19 juillet » si l'événement dure, « 3 juillet » sinon. */
+  /* « du 3 au 19 juillet » si l'événement dure, « 3 juillet » sinon.
+     Rien pour une pub permanente, qui n'a pas de date. */
   function periode(a) {
+    if (!a.dateDebut) return "";
     if (a.dateFin && a.dateFin !== a.dateDebut) {
       return "du " + R.formatLongDate(a.dateDebut) + " au " + R.formatLongDate(a.dateFin);
     }
@@ -110,13 +112,14 @@
   }
 
   /* La case de droite : tout ce qu'il faut savoir, d'un seul tenant.
-     Sans type, la date reste seule. Le titre est un h1 sur la page
+     Sans type, la date reste seule ; sans type ni date (une pub
+     permanente), la ligne disparaît. Le titre est un h1 sur la page
      de l'événement, un h2 dans la liste. */
   function infosHTML(a, balise) {
     var quand = [categorie(a), periode(a)].filter(Boolean).join(" · ");
     return (
       '<div class="m-cell m-annonce__infos ' + C.classe() + '">' +
-      '<p class="m-cell__label">' + R.escapeHtml(quand) + "</p>" +
+      (quand ? '<p class="m-cell__label">' + R.escapeHtml(quand) + "</p>" : "") +
       "<" + balise + ">" + R.escapeHtml(a.title) + "</" + balise + ">" +
       datesHTML(a) + texteHTML(a) + liensHTML(a) + "</div>"
     );

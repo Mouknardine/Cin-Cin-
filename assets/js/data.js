@@ -421,11 +421,13 @@
       });
     },
 
-    /** Les événements en cours ou à venir (les passés s'archivent seuls). */
+    /** Les événements en cours ou à venir (les passés s'archivent seuls),
+        et les pubs permanentes (Studio, Événements → Pubs permanentes) :
+        sans date, elles restent jusqu'à ce qu'on les supprime. */
     getEvenements: function () {
       return cachee("evenements", function () {
         return sanityFetch(
-          '*[_type == "evenement" && (!defined(dateFin) || dateFin >= $today)]' +
+          '*[_type in ["evenement", "pub"] && (!defined(dateFin) || dateFin >= $today)]' +
             " | order(dateDebut asc) {" + CHAMPS_EVENEMENT + "}",
           { today: aujourdhui() }
         );

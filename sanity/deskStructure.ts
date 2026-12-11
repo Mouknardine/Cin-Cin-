@@ -1,6 +1,7 @@
 import type { StructureResolver } from "sanity/structure";
 import {
   ArchiveIcon,
+  BellIcon,
   BookIcon,
   CalendarIcon,
   CogIcon,
@@ -137,10 +138,11 @@ export const deskStructure: StructureResolver = (S) =>
 
       /* ---------------- Événements ----------------
          La rubrique montre tout ce que la page Événements du site
-         annonce, en deux listes :
+         annonce, en trois listes :
 
            - les événements saisis ici (cycles, brunchs…), du plus
              récent au plus ancien ;
+           - les pubs permanentes, sans date ;
            - les films qui s'y affichent d'eux-mêmes — ceux qui sortent
              prochainement, les avant-premières, premières et
              projections extraordinaires (dès que le statut est coché,
@@ -174,6 +176,18 @@ export const deskStructure: StructureResolver = (S) =>
                   S.documentTypeList("evenement")
                     .title("Événements")
                     .defaultOrdering([{ field: "dateDebut", direction: "desc" }])
+                ),
+              /* Les annonces sans date (demande du cinéma, 11 décembre
+                 2026) : sur la page Événements comme un événement,
+                 sans jamais de date au-dessus du titre. */
+              S.listItem()
+                .id("evenements-pubs")
+                .title("Pubs permanentes")
+                .icon(BellIcon)
+                .child(
+                  S.documentTypeList("pub")
+                    .title("Pubs permanentes")
+                    .defaultOrdering([{ field: "_createdAt", direction: "desc" }])
                 ),
               S.listItem()
                 .id("evenements-films-annonces")

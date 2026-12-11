@@ -232,6 +232,22 @@ verifier(
   [false, false],
 );
 
+/* Une pub permanente (demande du cinéma, 11 décembre 2026) : la fiche
+   « C'est tous les jours Noël », publiée le 7 décembre, affichait
+   « 7 décembre 2026 » au-dessus du titre. Une pub n'a pas de date :
+   aucune ligne de date, ni « Invalid Date », ni « NaN ». */
+const pagePub = Detail.html({ _id: "pub-etudiants", title: "C'EST TOUS LES JOURS NOËL AU ZINEMA LAUSANNE" });
+verifier(
+  "une pub permanente s'affiche sans aucune date au-dessus du titre",
+  [
+    pagePub.includes("m-cell__label"),
+    /undefined|NaN|Invalid/.test(pagePub),
+    pagePub.includes("<h1>C&#39;EST TOUS LES JOURS NOËL AU ZINEMA LAUSANNE</h1>") ||
+      pagePub.includes("<h1>C'EST TOUS LES JOURS NOËL AU ZINEMA LAUSANNE</h1>"),
+  ],
+  [false, false, true],
+);
+
 /* Le « Texte complet » du Studio, écrit avec sa mise en forme
    (texte-riche.js), dans la liste comme sur le détail. */
 const morceau = (text, marks = []) => ({ _type: "span", text, marks });
