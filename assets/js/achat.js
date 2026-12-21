@@ -190,7 +190,7 @@
      « demain à 21:00 · Salle 2 ». */
   function seanceEnMots(seance) {
     return (
-      R.formatDayHeading(seance.date) + " à " + seance.time +
+      R.formatDayHeading(seance.date) + " à " + R.formatHeure(seance.time) +
       (seance.room ? " · " + seance.room : "")
     );
   }

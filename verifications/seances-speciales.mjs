@@ -142,7 +142,7 @@ verifier(
   texteParticularite(
     particulariteDeLaSeance({date: '2026-11-06', projection: 'avant-premiere', mention: 'Suivie d’une rencontre'}, invite),
   ),
-  'Avant-première · En présence de la réalisatrice Jeanne Dupont · Suivie d’une rencontre',
+  'Avant-première en présence de la réalisatrice Jeanne Dupont · Suivie d’une rencontre',
 )
 verifier(
   "l'invitée n'est annoncée que le jour où elle vient",
@@ -158,6 +158,11 @@ verifier(
   'une mention qui redit la projection ne se répète pas',
   texteParticularite(particulariteDeLaSeance({date: '2026-11-06', projection: 'premiere', mention: 'Première'}, {})),
   'Première',
+)
+verifier(
+  'une première avec invités se lit d’un seul tenant, sans point au milieu',
+  texteParticularite(particulariteDeLaSeance({date: '2026-11-06', projection: 'premiere', mention: 'Première'}, invite)),
+  'Première en présence de la réalisatrice Jeanne Dupont',
 )
 
 const DEBUT = '2026-11-04'
@@ -207,14 +212,14 @@ const html = construireNewsletter(donnees, {projectId: 'test', dataset: 'product
 const grille = html.split('ACHETER UN BILLET')[0]
 verifier(
   'dans la grille de la semaine, la mention suit le titre, après une virgule, dans la même case et en gras',
-  /LA NUIT(<\/a>)?, AVANT-PREMIÈRE · EN PRÉSENCE DE LA RÉALISATRICE JEANNE DUPONT<\/td>/.test(grille) &&
+  /LA NUIT(<\/a>)?, AVANT-PREMIÈRE EN PRÉSENCE DE LA RÉALISATRICE JEANNE DUPONT<\/td>/.test(grille) &&
     !grille.includes('<td colspan="3" style="background-color:#100f0c'),
 )
 verifier("une séance ordinaire du même film n'en a pas", (grille.match(/EN PRÉSENCE DE/g) ?? []).length, 1)
 const blocs = html.split('ACHETER UN BILLET')[1]
 verifier(
   'le bloc du film rappelle la séance spéciale, en bandeau noir, avec son jour et son heure',
-  /background-color:#100f0c;color:#ffffff;[^"]*">VEN 6 · 20:00&nbsp;— AVANT-PREMIÈRE · EN PRÉSENCE DE LA RÉALISATRICE JEANNE DUPONT<\/td>/.test(blocs),
+  /background-color:#100f0c;color:#ffffff;[^"]*">VEN 6 · 20:00&nbsp;— AVANT-PREMIÈRE EN PRÉSENCE DE LA RÉALISATRICE JEANNE DUPONT<\/td>/.test(blocs),
 )
 const pastillesNuit = [...blocs.split('>LA NUIT<')[1].split('>LE JOUR<')[0].matchAll(/<td nowrap style="([^"]*)"/g)].map((m) => m[1])
 /* Sa pastille était inversée en noir. Le cinéma l'a voulue verte
@@ -234,7 +239,7 @@ verifier(
 const feuille = construireFeuille({debutSemaine: DEBUT, finSemaine: FIN, programme, lundiEtMardi: []}, 'logo.png')
 verifier(
   'la feuille à imprimer met la mention dans la case du titre, après une virgule',
-  /<tr class="seance speciale lignes-\d"><td class="heure">[^<]*<\/td><td class="titre"><span class="titre-long">La Nuit, <span class="mention">Avant-première · En présence de la réalisatrice Jeanne Dupont<\/span><\/span><\/td>/.test(feuille),
+  /<tr class="seance speciale lignes-\d"><td class="heure">[^<]*<\/td><td class="titre"><span class="titre-long">La Nuit, <span class="mention">Avant-première en présence de la réalisatrice Jeanne Dupont<\/span><\/span><\/td>/.test(feuille),
 )
 verifier('plus de bandeau noir séparé', !feuille.includes('<tr class="special">'))
 verifier('la mention est en gras', /\.mention \{[^}]*font-weight: bold;/.test(feuille))
@@ -294,7 +299,7 @@ verifier('avec ses dates', chargees.rendezVous[0].rendezVous, [{date: '2026-11-0
 verifier(
   'et la séance spéciale arrive avec sa mention, depuis Sanity',
   chargees.programme.filter((s) => s.filmId).map((s) => s.particularite),
-  ['Avant-première · En présence de la réalisatrice · Suivie d’une rencontre'],
+  ['Avant-première en présence de la réalisatrice · Suivie d’une rencontre'],
 )
 
 /* ------------------------------------------------------------------

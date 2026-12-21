@@ -46,7 +46,7 @@
       .filter(Boolean)
       .join(" ");
     var heureHTML =
-      '<span class="m-cell m-seance__heure c-' + C.suivante() + '">' + s.time + "</span>";
+      '<span class="m-cell m-seance__heure c-' + C.suivante() + '">' + R.escapeHtml(R.formatHeure(s.time)) + "</span>";
     var infosHTML =
       '<span class="m-cell m-seance__infos c-' + C.suivante() + '">' +
       '<span class="m-seance__titre">' + R.escapeHtml(s.film ? s.film.title : "Séance") + "</span>" +
@@ -82,7 +82,7 @@
 
   function caseSansFilmHTML(c) {
     var heureHTML = c.time
-      ? '<span class="m-cell m-seance__heure">' + R.escapeHtml(c.time) + "</span>"
+      ? '<span class="m-cell m-seance__heure">' + R.escapeHtml(R.formatHeure(c.time)) + "</span>"
       : "";
     var salleHTML = c.room
       ? '<span class="m-seance__salle"><span class="m-seance__salle-nom">' + R.escapeHtml(c.room) + "</span></span>"

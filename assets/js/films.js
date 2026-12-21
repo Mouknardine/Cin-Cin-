@@ -49,7 +49,7 @@
       : "";
     var statut;
     if (sortie) {
-      statut = '<p class="m-film__statut">Dès le ' + R.escapeHtml(sortie) + "</p>";
+      statut = '<p class="m-film__statut">Sortie le ' + R.escapeHtml(sortie) + "</p>";
     } else if (rendezVous) {
       statut = '<p class="m-film__statut">' + R.escapeHtml(rendezVous) + "</p>";
     } else if (estDans(film, activeFilter)) {

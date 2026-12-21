@@ -59,6 +59,19 @@
     );
   }
 
+  /* « Première en présence de », les invité·es, puis le jour et
+     l'heure en dessous (le cinéma, 21.12.2026). */
+  function presenceHTML(presence) {
+    if (!presence) return "";
+    return (
+      '<div class="m-cell m-info ' + C.classe() + '">' +
+      '<p class="m-cell__label">' + R.escapeHtml(presence.label) + "</p>" +
+      '<p class="m-cell__value">' + R.escapeHtml(presence.invite) + "</p>" +
+      (presence.quand ? '<p class="m-cell__value">' + R.escapeHtml(presence.quand) + "</p>" : "") +
+      "</div>"
+    );
+  }
+
   function seancesAVenir(film) {
     return (film.screenings || []).filter(function (s) {
       var date = R.parseISODate(s.date);
@@ -75,14 +88,14 @@
     var note = (speciale ? "" : seance.versionNote) || seance.room || "";
     if (seance.status !== "disponible") {
       return (
-        '<span class="m-seances__chip m-seances__chip--off">' + R.escapeHtml(seance.time) +
+        '<span class="m-seances__chip m-seances__chip--off">' + R.escapeHtml(R.formatHeure(seance.time)) +
         '<span class="m-seances__chip-note">' + statusSeance[seance.status] + "</span></span>"
       );
     }
     var contenu =
-      R.escapeHtml(seance.time) +
+      R.escapeHtml(R.formatHeure(seance.time)) +
       (note ? '<span class="m-seances__chip-note">' + R.escapeHtml(note) + "</span>" : "");
-    var etiquette = 'aria-label="Acheter un billet pour la séance de ' + R.escapeHtml(seance.time) + '"';
+    var etiquette = 'aria-label="Acheter un billet pour la séance de ' + R.escapeHtml(R.formatHeure(seance.time)) + '"';
 
     /* Caisse en ligne : la pastille ouvre le panneau d'achat. */
     if (window.ZinemaData.billetterieEnLigne) {
@@ -115,7 +128,7 @@
         var morceaux = R.particularitesDeLaSeance(s, film);
         if (!morceaux.length) return "";
         var texte = morceaux.join(" · ");
-        return R.escapeHtml(actives.length > 1 ? s.time + " — " + texte : texte);
+        return R.escapeHtml(actives.length > 1 ? R.formatHeure(s.time) + " — " + texte : texte);
       })
       .filter(Boolean);
     if (!lignes.length) return "";
@@ -352,9 +365,7 @@
       '<div class="m-affiche m-affiche--film' + (vraieAffiche ? "" : " m-affiche--generee") + '">' +
       R.posterHTML(film, { priority: true }) + "</div>";
 
-    var jourDePresence = film.presence
-      ? R.formatDateSortieCourte(film.presenceDate)
-      : "";
+    var presence = R.presenceDuFilm(film);
 
     var infosHTML =
       celluleInfo("Année", film.year ? String(film.year) : "") +
@@ -368,11 +379,7 @@
          séance — c'est là qu'elle décide d'une venue. Le jour rejoint
          l'intitulé quand il est précisé ; sinon l'invité·e est là à
          toutes les séances du film, et il n'y a rien à ajouter. */
-      celluleInfo(
-        "En présence de" +
-          (jourDePresence ? " · " + R.escapeHtml(jourDePresence) : ""),
-        film.presence
-      );
+      presenceHTML(presence);
 
     var synopsisHTML =
       '<div class="m-cell m-synopsis ' + C.classe() + '"><p class="m-cell__label">Synopsis</p>' +

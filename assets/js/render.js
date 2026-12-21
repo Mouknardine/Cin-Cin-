@@ -135,7 +135,15 @@
   function formatRendezVous(dateStr, heure, court) {
     var jour = court ? formatDateSortieCourte(dateStr) : formatDateSortie(dateStr);
     if (!jour) return "";
-    return heure ? jour + ", " + heure : jour;
+    return heure ? jour + ", " + formatHeure(heure) : jour;
+  }
+
+  /* Une heure, partout pareil sur le site : « 19h00 » (le cinéma,
+     21.12.2026 : « merci de mettre partout 19H00 ou 19h00 pour
+     unifier »). Ce qui n'est pas une heure reste tel quel. */
+  function formatHeure(heure) {
+    var lu = /^\s*([01]?\d|2[0-3])\s*[:hH.]\s*([0-5]\d)\s*$/.exec(String(heure == null ? "" : heure));
+    return lu ? Number(lu[1]) + "h" + lu[2] : String(heure == null ? "" : heure);
   }
 
   /* L'avant-première, la première et la projection extraordinaire se
@@ -144,6 +152,34 @@
   var statutsAProjection = ["avant-premiere", "premiere", "projection-extraordinaire"];
   function estUneProjection(status) {
     return statutsAProjection.indexOf(status) !== -1;
+  }
+
+  /* L'invité·e d'un film, dit comme le cinéma le veut (21.12.2026) :
+     « Première en présence de » en intitulé quand l'invité·e vient à la
+     première, ses noms, puis le jour et l'heure EN DESSOUS — plus de
+     « En présence de · 31 janvier 2027 ». Le jour est celui écrit dans
+     la fiche (« presenceDate »), sinon celui de la projection ; l'heure,
+     celle de la projection, sinon celle de la séance de ce jour-là.
+     Rien si le film n'a pas d'invité·e. */
+  function presenceDuFilm(film) {
+    var invite = propre(film && film.presence);
+    if (!invite) return null;
+    var projection = estUneProjection(film.status);
+    var jourPresence = propre(film.presenceDate);
+    var memeJour = projection && (!jourPresence || jourPresence === film.projectionDate);
+    var jour = memeJour ? film.projectionDate || jourPresence : jourPresence;
+    var heure = memeJour && film.projectionHeure ? film.projectionHeure : film.heureInvite;
+    if (!heure && jour) {
+      var seance = (film.screenings || []).filter(function (s) {
+        return s && s.date === jour && s.status !== "annule";
+      })[0];
+      heure = seance ? seance.time : "";
+    }
+    return {
+      label: memeJour ? statusLabel(film.status) + " en présence de" : "En présence de",
+      invite: invite,
+      quand: jour ? formatRendezVous(jour, heure) : "",
+    };
   }
 
   /* ---------------- Séance spéciale ----------------
@@ -163,12 +199,17 @@
   function particularitesDeLaSeance(seance, film) {
     var morceaux = [];
     if (!seance) return morceaux;
-    if (estUneProjection(seance.evenementDuFilm)) morceaux.push(statusLabel(seance.evenementDuFilm));
+    var projection = estUneProjection(seance.evenementDuFilm) ? statusLabel(seance.evenementDuFilm) : "";
     var invite = propre(film && film.presence);
     var jour = propre(film && film.presenceDate);
-    if (invite && (!jour || jour === seance.date)) morceaux.push("En présence de " + invite);
+    if (invite && jour && jour !== seance.date) invite = "";
+    /* « Première en présence de… », d'un seul tenant, sans point au
+       milieu (le cinéma, 21.12.2026). */
+    if (projection && invite) morceaux.push(projection + " en présence de " + invite);
+    else if (projection) morceaux.push(projection);
+    else if (invite) morceaux.push("En présence de " + invite);
     var mention = propre(seance.versionNote);
-    var dejaDit = morceaux.some(function (m) { return m.toLowerCase() === mention.toLowerCase(); });
+    var dejaDit = morceaux.concat([projection]).some(function (m) { return m.toLowerCase() === mention.toLowerCase(); });
     if (mention && !dejaDit) morceaux.push(mention);
     return morceaux;
   }
@@ -402,6 +443,8 @@
     formatDateSortie: formatDateSortie,
     formatDateSortieCourte: formatDateSortieCourte,
     formatRendezVous: formatRendezVous,
+    formatHeure: formatHeure,
+    presenceDuFilm: presenceDuFilm,
     estUneProjection: estUneProjection,
     particularitesDeLaSeance: particularitesDeLaSeance,
     isToday: isToday,

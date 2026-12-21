@@ -262,11 +262,11 @@ const R = fenetre.ZinemaRender
 const annee = new Date().getFullYear()
 
 verifier(
-  'en long : « mercredi 4 novembre, 20:00 »',
+  'en long : « mercredi 4 novembre, 20h00 »',
   R.formatRendezVous(`${annee}-11-04`, '20:00').replace(/^\S+ /, 'JOUR '),
-  'JOUR 4 novembre, 20:00',
+  'JOUR 4 novembre, 20h00',
 )
-verifier('en court : « 4 novembre, 20:00 »', R.formatRendezVous(`${annee}-11-04`, '20:00', true), '4 novembre, 20:00')
+verifier('en court : « 4 novembre, 20h00 »', R.formatRendezVous(`${annee}-11-04`, '20:00', true), '4 novembre, 20h00')
 verifier('sans heure, le jour seul', R.formatRendezVous(`${annee}-11-04`, '', true), '4 novembre')
 verifier('sans jour, rien', R.formatRendezVous('', '20:00'), '')
 verifier(
@@ -350,8 +350,18 @@ verifier(
       projectionDate: `${annee}-11-04`,
       projectionHeure: '20:00',
     },
-  ]).includes('4 novembre, 20:00'),
+  ]).includes('4 novembre, 20h00'),
   true,
+)
+verifier(
+  'une première avec invités tient en une case : intitulé, noms, puis jour et heure',
+  (() => {
+    const html = E.bandes([
+      {slug: 'p', title: 'Première', status: 'premiere', projectionDate: `${annee}-11-04`, projectionHeure: '17:00', presence: 'Nasser Bakhti', presenceDate: `${annee}-11-04`},
+    ])
+    return [html.includes('Première en présence de'), html.includes('Nasser Bakhti'), html.includes('4 novembre'), html.includes('17h00'), html.includes('·')]
+  })(),
+  [true, true, true, true, false],
 )
 verifier(
   'un film simplement à l’affiche n’y est pas',

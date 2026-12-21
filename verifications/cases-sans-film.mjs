@@ -146,7 +146,7 @@ console.log('\n4. L’agenda du site')
 {
   const fenetre = chargerLeSite(['agenda-jours.js', 'agenda-rangees.js'], {
     document: {body: {dataset: {root: '../'}}},
-    ZinemaRender: {escapeHtml: echapper, particularitesDeLaSeance: () => []},
+    ZinemaRender: {escapeHtml: echapper, particularitesDeLaSeance: () => [], formatHeure: (h) => String(h).replace(":", "h")},
     ZinemaCouleurs: {suivante: () => 'bleu'},
   })
   const seances = [
@@ -173,7 +173,7 @@ console.log('\n4. L’agenda du site')
   const html = jours.map((jour) => fenetre.ZinemaAgendaRangees.duJour(jour))
   verifier('les séances restent des liens vers leur film', (html[0].match(/<a class="m-seance"/g) ?? []).length, 2)
   verifier('une case sans film ne mène nulle part', [html[1].includes('<a '), html[1].includes('m-seance--sans-film')], [false, true])
-  verifier('la projection privée garde son heure et sa salle', /m-seance--sans-film">[^]*19:00[^]*Projection privée[^]*Salle 2/.test(html[0]))
+  verifier('la projection privée garde son heure et sa salle', /m-seance--sans-film">[^]*19h00[^]*Projection privée[^]*Salle 2/.test(html[0]))
   verifier('« Vacances » n’a ni heure ni salle', [html[1].includes('m-seance__heure'), html[1].includes('Salle')], [false, false])
   verifier('le libellé est échappé', html[2].includes('&lt;b&gt;Fête&lt;/b&gt;') && !html[2].includes('<b>'))
 

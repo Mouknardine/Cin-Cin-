@@ -79,15 +79,31 @@
      Le jour choisi se peint de sa couleur, comme la bascule
      Jour/Semaine juste au-dessus : deux cases colorées se lisent
      toujours l'une à côté de l'autre, le trait noir les sépare. */
+  /* Un jour qui ne suit pas le précédent (une première programmée
+     loin devant, avant que les semaines d'entre-deux ne le soient) ou
+     qui change de mois dit son mois : « DIM. 31 JANV. », et non un
+     « 31 » seul qui se lit comme la suite de la ligne (le cinéma,
+     21.12.2026 : « une ligne relative à une première reste en
+     permanence dans l'agenda »). */
+  var MOIS_COURT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+  function ecartEnJours(a, b) {
+    return Math.round((enDateUTC(b).getTime() - enDateUTC(a).getTime()) / 86400000);
+  }
+
   function dayTabsHTML() {
     var boutons = days
-      .map(function (d) {
+      .map(function (d, i) {
         var date = R.parseISODate(d.date);
         var label = R.isToday(date) ? "Auj." : R.formatDowShort(d.date);
+        var precedent = i > 0 ? days[i - 1].date : null;
+        var avecMois =
+          precedent !== null &&
+          (ecartEnJours(precedent, d.date) > 1 || precedent.slice(0, 7) !== d.date.slice(0, 7));
+        var numero = String(date.getDate()).padStart(2, "0") + (avecMois ? " " + MOIS_COURT[date.getMonth()] : "");
         return (
           '<button type="button" class="m-filtre m-filtre--jour ' + C.classeVive() + (d.date === activeDate ? " is-active" : "") + '" data-date="' + d.date + '">' +
           '<span class="m-jour__dow">' + label + "</span>" +
-          '<span class="m-jour__num">' + String(date.getDate()).padStart(2, "0") + "</span></button>"
+          '<span class="m-jour__num">' + numero + "</span></button>"
         );
       })
       .join("");

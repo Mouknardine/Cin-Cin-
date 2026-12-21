@@ -46,12 +46,12 @@
     }
     if (film.status === "prochainement") {
       var sortie = R.formatDateSortie(film.releaseDate);
-      return sortie ? "dès le " + sortie : "Date à venir";
+      return sortie ? "sortie le " + sortie : "Date à venir";
     }
     var seance = film.prochaineSeance;
     if (seance && seance.date) {
       var date = R.formatDateSortie(seance.date);
-      if (date) return seance.time ? date + ", " + seance.time : date;
+      if (date) return seance.time ? date + ", " + R.formatHeure(seance.time) : date;
     }
     return "Date à venir";
   }
@@ -77,6 +77,27 @@
       '<div class="m-cell ' + classe + ' m-cell--ligne ' + C.classe() + '">' +
       '<p class="m-cell__label">' + R.escapeHtml(label) + "</p>" +
       '<p class="m-cell__value">' + R.escapeHtml(valeur) + "</p></div>"
+    );
+  }
+
+  /* Une première (ou avant-première) avec invité·es tient en UNE case :
+     « Première en présence de », les noms, puis le jour et l'heure en
+     dessous (le cinéma, 21.12.2026). Sinon, comme avant : la date, puis
+     l'invité·e s'il y en a. */
+  function quandEtPresenceHTML(film) {
+    var presence = R.presenceDuFilm(film);
+    if (presence && presence.label !== "En présence de") {
+      return (
+        '<div class="m-cell m-annonce__presence m-cell--ligne ' + C.classe() + '">' +
+        '<p class="m-cell__label">' + R.escapeHtml(presence.label) + "</p>" +
+        '<p class="m-cell__value">' + R.escapeHtml(presence.invite) + "</p>" +
+        (presence.quand ? '<p class="m-cell__value">' + R.escapeHtml(presence.quand) + "</p>" : "") +
+        "</div>"
+      );
+    }
+    return (
+      caseInfo("m-annonce__quand", R.statusLabel(film.status), quandTexte(film)) +
+      caseInfo("m-annonce__presence", "En présence de", film.presence)
     );
   }
 
@@ -109,8 +130,7 @@
       afficheHTML(film, lien) +
       '<a class="m-cell m-annonce__titre m-annonce__film-titre ' + C.classe() + '" href="' +
       R.escapeHtml(lien) + '">' + R.escapeHtml(film.title) + "</a>" +
-      caseInfo("m-annonce__quand", R.statusLabel(film.status), quandTexte(film)) +
-      caseInfo("m-annonce__presence", "En présence de", film.presence) +
+      quandEtPresenceHTML(film) +
       "</div>"
     );
   }

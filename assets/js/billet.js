@@ -81,7 +81,7 @@
       ) +
       bande(
         "m-bande--infos",
-        caseTexte("Séance", R.formatDayHeading(billet.date) + " à " + billet.heure, "m-info m-cell--ligne") +
+        caseTexte("Séance", R.formatDayHeading(billet.date) + " à " + R.formatHeure(billet.heure), "m-info m-cell--ligne") +
           caseTexte("Salle", billet.salle || "—", "m-info m-cell--ligne") +
           caseTexte("Billets", detailBillets(billet), "m-info m-cell--ligne") +
           caseTexte("Payé", billet.montant.toFixed(2).replace(/\.00$/, ".-"), "m-info m-cell--ligne")

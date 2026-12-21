@@ -51,11 +51,15 @@ function inviteCeJour(film: InviteDuFilm, date: string): string {
  */
 export function particulariteDeLaSeance(seance: SeanceAParticularite, film: InviteDuFilm): string[] {
   const morceaux: string[] = []
-  if (estUneProjection(seance.projection)) morceaux.push(NOM_DE_LA_PROJECTION[seance.projection])
+  const projection = estUneProjection(seance.projection) ? NOM_DE_LA_PROJECTION[seance.projection] : ''
   const invite = inviteCeJour(film, seance.date)
-  if (invite) morceaux.push(`En présence de ${invite}`)
+  /* « Première en présence de… », d'un seul tenant, sans point au milieu
+     (le cinéma, 21.12.2026 : « le · est bizarre là au milieu »). */
+  if (projection && invite) morceaux.push(`${projection} en présence de ${invite}`)
+  else if (projection) morceaux.push(projection)
+  else if (invite) morceaux.push(`En présence de ${invite}`)
   const mention = propre(seance.mention)
-  const dejaDit = morceaux.some((morceau) => morceau.toLocaleLowerCase('fr-CH') === mention.toLocaleLowerCase('fr-CH'))
+  const dejaDit = [...morceaux, projection].some((morceau) => morceau.toLocaleLowerCase('fr-CH') === mention.toLocaleLowerCase('fr-CH'))
   if (mention && !dejaDit) morceaux.push(mention)
   return morceaux
 }
