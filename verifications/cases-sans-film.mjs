@@ -86,7 +86,7 @@ console.log('\n1. Le Studio et le site disent la même chose')
     [...site.ZinemaAgendaJours.TOUT_LE_JOUR].sort(),
     GENRES_SANS_FILM.filter((genre) => genre.toutLeJour).map((genre) => genre.libelle).sort(),
   )
-  verifier('« Projection privée » et « Vacances » sont proposés', GENRES_SANS_FILM.map((genre) => genre.libelle), ['Projection privée', 'Vacances'])
+  verifier('« Projection privée », « Vacances », « Joyeux Noël » et « Bonne année » sont proposés', GENRES_SANS_FILM.map((genre) => genre.libelle), ['Projection privée', 'Vacances', 'Joyeux Noël', 'Bonne année'])
 }
 
 console.log('\n2. Aucun film sur une case sans film')

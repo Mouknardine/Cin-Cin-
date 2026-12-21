@@ -24,12 +24,12 @@ export const sansFilm = defineType({
       title: "Quoi ?",
       type: "string",
       description:
-        "« Vacances » ferme toute la journée : l'agenda l'annonce sans heure ni salle. « Projection privée » s'affiche à son heure, dans sa salle.",
+        "« Vacances », « Joyeux Noël » et « Bonne année » ferment toute la journée : l'agenda l'annonce sans heure ni salle. « Projection privée » s'affiche à son heure, dans sa salle.",
       options: {
         list: LIBELLES_SANS_FILM.map((libelle) => ({ title: libelle, value: libelle })),
         layout: "radio",
       },
-      validation: (Rule) => Rule.required().error("Choisissez « Projection privée » ou « Vacances »."),
+      validation: (Rule) => Rule.required().error("Choisissez « Projection privée », « Vacances », « Joyeux Noël » ou « Bonne année »."),
     }),
     defineField({
       name: "date",
@@ -42,7 +42,7 @@ export const sansFilm = defineType({
       name: "time",
       title: "Heure",
       type: "string",
-      description: "Sur 24 heures, avec deux points. Ex. 19:00. Pour les vacances, elle ne s'affiche pas.",
+      description: "Sur 24 heures, avec deux points. Ex. 19:00. Pour un jour fermé (vacances, Noël, Nouvel An), elle ne s'affiche pas.",
       validation: (Rule) =>
         Rule.required()
           .regex(/^([01]\d|2[0-3]):[0-5]\d$/, { name: "heure (HH:MM)" })
@@ -52,7 +52,7 @@ export const sansFilm = defineType({
       name: "room",
       title: "Salle",
       type: "string",
-      description: "Pour les vacances, elle ne s'affiche pas : tout le cinéma est fermé.",
+      description: "Pour un jour fermé (vacances, Noël, Nouvel An), elle ne s'affiche pas : tout le cinéma est fermé.",
       options: { list: listeDesSalles, layout: "radio" },
       initialValue: SALLES[0],
       validation: (Rule) => Rule.required(),

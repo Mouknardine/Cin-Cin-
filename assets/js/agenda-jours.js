@@ -22,7 +22,7 @@
 
   /* Les genres qui ferment toute la journée. La même liste existe côté
      Studio (sanity/casesSansFilm.ts) : la vérification compare les deux. */
-  var TOUT_LE_JOUR = ["Vacances"];
+  var TOUT_LE_JOUR = ["Vacances", "Joyeux Noël", "Bonne année"];
 
   function prendToutLeJour(libelle) {
     return TOUT_LE_JOUR.indexOf(libelle) !== -1;

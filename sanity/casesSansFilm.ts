@@ -10,12 +10,15 @@
    voient donc jamais. Seuls la grille et l'agenda du site
    l'affichent.
 
-   Deux genres :
+   Quatre genres :
      - « Projection privée » tient sa salle, à son heure, comme
        un film le ferait ;
      - « Vacances » ferme toute la journée : aucun assistant n'y
        pose de film, dans aucune salle, et l'agenda l'annonce une
-       seule fois, sans heure ni salle.
+       seule fois, sans heure ni salle ;
+     - « Joyeux Noël » et « Bonne année » (le cinéma, 21.12.2026 :
+       « je veux juste pouvoir souhaiter joyeux noël en guise de
+       fermeture ») ferment la journée comme « Vacances ».
 
    Pour en ajouter un, une ligne ici suffit côté Studio. Côté site,
    assets/js/agenda-jours.js tient la liste des genres qui prennent
@@ -33,6 +36,8 @@ export interface GenreSansFilm {
 export const GENRES_SANS_FILM = [
   {libelle: 'Projection privée', toutLeJour: false},
   {libelle: 'Vacances', toutLeJour: true},
+  {libelle: 'Joyeux Noël', toutLeJour: true},
+  {libelle: 'Bonne année', toutLeJour: true},
 ] as const satisfies readonly GenreSansFilm[]
 
 export type LibelleSansFilm = (typeof GENRES_SANS_FILM)[number]['libelle']

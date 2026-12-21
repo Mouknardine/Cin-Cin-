@@ -161,8 +161,8 @@ export function PlanificationTool(): React.JSX.Element {
 
           <Text size={1} muted>
             Glissez une séance pour la déplacer (sur une case occupée, les deux films échangent),
-            cliquez une case vide pour la remplir — d'un film, ou de « Vacances », « Projection
-            privée ». Menu ⋮ d'une séance pour changer son film ou faire passer le film dans l'autre
+            cliquez une case vide pour la remplir — d'un film, ou de « Vacances », « Joyeux Noël »,
+            « Bonne année » (ces trois-là ferment la journée), « Projection privée ». Menu ⋮ d'une séance pour changer son film ou faire passer le film dans l'autre
             salle. Tout est publié immédiatement sur le site.
           </Text>
         </Stack>
