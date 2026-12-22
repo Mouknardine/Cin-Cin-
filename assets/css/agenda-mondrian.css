@@ -20,6 +20,29 @@
   gap: 0.15rem;
   padding: 0.6rem 1rem;
 }
+/* Les jours gardent leur largeur : un jour seul en bout de ligne ne
+   s'étire plus en grande barre (le cinéma, 22.12.2026 : « maintenant
+   j'ai même le 5 janvier en barre-cadeau »). Le reste de la ligne
+   reste vide, sur fond de papier ; les traits noirs sont portés par
+   chaque case (à droite et en bas). */
+.m-filtres--jours {
+  gap: 0;
+  background: var(--paper);
+  margin-bottom: calc(-1 * var(--ligne));
+}
+.m-filtres--jours .m-filtre--jour {
+  flex: 0 0 auto;
+  min-width: 6.5rem;
+  margin: 0 var(--ligne) var(--ligne) 0;
+  box-shadow: var(--ligne) 0 0 var(--ink), 0 var(--ligne) 0 var(--ink), var(--ligne) var(--ligne) 0 var(--ink);
+}
+@media (max-width: 600px) {
+  .m-filtres--jours .m-filtre--jour {
+    flex: 0 0 calc(100% / 3 - var(--ligne));
+    min-width: 0;
+    padding: 0.6rem 0.25rem;
+  }
+}
 .m-jour__dow { font-weight: 700; }
 .m-jour__num { font-weight: 900; }
 

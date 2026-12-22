@@ -107,7 +107,7 @@
         );
       })
       .join("");
-    return '<nav class="m-filtres" aria-label="Choisir le jour">' + boutons + "</nav>";
+    return '<nav class="m-filtres m-filtres--jours" aria-label="Choisir le jour">' + boutons + "</nav>";
   }
 
   /* Vue Jour : la date en toutes lettres, puis les séances du jour. */
