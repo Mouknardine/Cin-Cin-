@@ -170,6 +170,13 @@ console.log('\n4. L’agenda du site')
   ])
   verifier('rien ne casse sans aucune case sans film', fenetre.ZinemaAgendaJours.composerLesJours(seances, null, trier).length, 1)
 
+  /* Une première loin devant n'a pas sa case seule dans l'agenda (22.12.2026). */
+  const garder = (...dates) => fenetre.ZinemaAgendaJours.sansDatesIsolees(dates.map((date) => ({date}))).map((j) => j.date)
+  verifier('une date isolée loin devant est écartée', garder('2027-01-04', '2027-01-05', '2027-01-31'), ['2027-01-04', '2027-01-05'])
+  verifier('elle revient quand le programme la rejoint', garder('2027-01-26', '2027-01-31').length, 2)
+  verifier('une reprise après une pause reste', garder('2027-07-01', '2027-08-20', '2027-08-21', '2027-08-22').length, 4)
+  verifier('seule date du programme, elle reste', garder('2027-01-31').length, 1)
+
   const html = jours.map((jour) => fenetre.ZinemaAgendaRangees.duJour(jour))
   verifier('les séances restent des liens vers leur film', (html[0].match(/<a class="m-seance"/g) ?? []).length, 2)
   verifier('une case sans film ne mène nulle part', [html[1].includes('<a '), html[1].includes('m-seance--sans-film')], [false, true])

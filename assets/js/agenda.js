@@ -190,7 +190,8 @@
 
     /* Ni séance ni case sans film : la page reste vide, sans phrase
        pour le dire. */
-    days = window.ZinemaAgendaJours.composerLesJours(screenings, cases, D.trierSeances);
+    var J = window.ZinemaAgendaJours;
+    days = J.sansDatesIsolees(J.composerLesJours(screenings, cases, D.trierSeances));
     if (days.length === 0) {
       app.innerHTML = "";
       return;

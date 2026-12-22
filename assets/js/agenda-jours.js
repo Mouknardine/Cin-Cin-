@@ -73,7 +73,33 @@
       });
   }
 
+  /* Une date isolée, loin après le reste du programme (une première déjà
+     en vente cinq semaines avant), n'a pas sa case dans l'agenda : seule
+     sous la rangée des jours, elle se lisait comme une erreur (le cinéma,
+     22.12.2026 : « cette saleté s'affiche encore »). Elle reste sur les
+     pages Films et Événements et sur sa fiche, et revient d'elle-même
+     dans l'agenda quand le programme la rejoint.
+
+     Un groupe de jours est écarté s'il commence plus d'une semaine après
+     le jour précédent et ne compte qu'un ou deux jours. Le premier groupe
+     reste toujours ; une vraie reprise après une pause aussi. */
+  var TROU_MAX = 7;
+  var ISOLES_MAX = 2;
+
+  function sansDatesIsolees(jours) {
+    var groupes = [];
+    jours.forEach(function (jour, i) {
+      var trou = i > 0 ? (Date.parse(jour.date) - Date.parse(jours[i - 1].date)) / 86400000 : Infinity;
+      if (trou > TROU_MAX) groupes.push([]);
+      groupes[groupes.length - 1].push(jour);
+    });
+    return groupes.reduce(function (gardes, groupe, i) {
+      return i === 0 || groupe.length > ISOLES_MAX ? gardes.concat(groupe) : gardes;
+    }, []);
+  }
+
   global.ZinemaAgendaJours = {
+    sansDatesIsolees: sansDatesIsolees,
     TOUT_LE_JOUR: TOUT_LE_JOUR,
     composerLesJours: composerLesJours,
   };
